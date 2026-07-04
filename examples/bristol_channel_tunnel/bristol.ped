@@ -1,0 +1,12 @@
+TRAC_1;;B ;Traction power supply to trains fails;1.000000e-03; ;
+BATT_1;;B ;Train battery system fails on demand;1.000000e-04; ;
+BATT_2;;U ;Battery range below the 9 km needed to reach next exit point;1.000000e-05; ;
+FB_CLOSE;;B ;Anti-flood barrier closure initiated while train in section;1.000000e-04; ;
+FB_ILOCK;;B ;Barrier-train interlock fails to inhibit closure;1.000000e-03; ;
+DERAIL;;U ;Train derailment collision or breakdown blocks line;1.000000e-05; ;
+WATER;;U ;Major water ingress into tunnel section;1.000000e-04; ;
+FB_SEAL;;B ;Anti-flood barriers fail to close and contain flooding;1.000000e-03; ;
+SMOKE;;U ;Fire or smoke makes tunnel escape route impassable;1.000000e-04; ;
+LIFT_1;;B ;Emergency lifts unavailable on demand;1.000000e-03; ;
+STEPS_1;;B ;Escape steps impassable due to damage or congestion;1.000000e-04; ;
+EXIT_1;;B ;Escape point access doors fail to open;1.000000e-05; ;

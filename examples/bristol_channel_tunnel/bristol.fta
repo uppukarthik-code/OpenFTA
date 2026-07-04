@@ -1,0 +1,42 @@
+bristol.ped
+S NULL 0
+0
+M NULL 1
+50 Passengers unable to rapidly reach point of safety
+O NULL 3
+M NULL 1
+44 Train stops in tunnel short of an exit point
+O NULL 3
+M NULL 1
+40 No motive power to reach next exit point
+A NULL 2
+B TRAC_1 0
+M NULL 1
+46 Battery backup fails to cover distance to exit
+O NULL 2
+B BATT_1 0
+U BATT_2 0
+M NULL 1
+48 Flood barrier closed between train and next exit
+A NULL 2
+B FB_CLOSE 0
+B FB_ILOCK 0
+U DERAIL 0
+M NULL 1
+38 Passengers cannot walk to escape point
+O NULL 2
+M NULL 1
+21 Tunnel section floods
+A NULL 2
+U WATER 0
+B FB_SEAL 0
+U SMOKE 0
+M NULL 1
+51 Escape point fails to deliver passengers to surface
+O NULL 2
+M NULL 1
+42 Both routes to surface station unavailable
+A NULL 2
+B LIFT_1 0
+B STEPS_1 0
+B EXIT_1 0
