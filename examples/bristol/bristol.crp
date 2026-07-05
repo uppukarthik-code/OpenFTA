@@ -1,0 +1,326 @@
+Minimal Cut Sets
+================
+
+Tree   : bristol.fta
+Time   : Sun Jul  5 07:28:31 2026
+
+Method : Algebraic
+
+No. of primary events = 12
+Minimal cut set order = 1 to 100
+
+Order 1:
+    1)  DERAIL                                           
+    2)  EXIT_1                                           
+    3)  SMOKE                                            
+
+Order 2:
+    1)  BATT_1 TRAC_1                                    
+    2)  BATT_2 TRAC_1                                    
+    3)  FB_CLOSE FB_ILOCK                                
+    4)  FB_SEAL WATER                                    
+    5)  LIFT_1 STEPS_1                                   
+
+Order 3:
+
+Order 4:
+
+Order 5:
+
+Order 6:
+
+Order 7:
+
+Order 8:
+
+Order 9:
+
+Order 10:
+
+Order 11:
+
+Order 12:
+
+Order 13:
+
+Order 14:
+
+Order 15:
+
+Order 16:
+
+Order 17:
+
+Order 18:
+
+Order 19:
+
+Order 20:
+
+Order 21:
+
+Order 22:
+
+Order 23:
+
+Order 24:
+
+Order 25:
+
+Order 26:
+
+Order 27:
+
+Order 28:
+
+Order 29:
+
+Order 30:
+
+Order 31:
+
+Order 32:
+
+Order 33:
+
+Order 34:
+
+Order 35:
+
+Order 36:
+
+Order 37:
+
+Order 38:
+
+Order 39:
+
+Order 40:
+
+Order 41:
+
+Order 42:
+
+Order 43:
+
+Order 44:
+
+Order 45:
+
+Order 46:
+
+Order 47:
+
+Order 48:
+
+Order 49:
+
+Order 50:
+
+Order 51:
+
+Order 52:
+
+Order 53:
+
+Order 54:
+
+Order 55:
+
+Order 56:
+
+Order 57:
+
+Order 58:
+
+Order 59:
+
+Order 60:
+
+Order 61:
+
+Order 62:
+
+Order 63:
+
+Order 64:
+
+Order 65:
+
+Order 66:
+
+Order 67:
+
+Order 68:
+
+Order 69:
+
+Order 70:
+
+Order 71:
+
+Order 72:
+
+Order 73:
+
+Order 74:
+
+Order 75:
+
+Order 76:
+
+Order 77:
+
+Order 78:
+
+Order 79:
+
+Order 80:
+
+Order 81:
+
+Order 82:
+
+Order 83:
+
+Order 84:
+
+Order 85:
+
+Order 86:
+
+Order 87:
+
+Order 88:
+
+Order 89:
+
+Order 90:
+
+Order 91:
+
+Order 92:
+
+Order 93:
+
+Order 94:
+
+Order 95:
+
+Order 96:
+
+Order 97:
+
+Order 98:
+
+Order 99:
+
+Order 100:
+
+
+Qualitative Importance Analysis:
+
+Order        Number
+-----        ------
+   1           3
+   2           5
+   3           0
+   4           0
+   5           0
+   6           0
+   7           0
+   8           0
+   9           0
+  10           0
+  11           0
+  12           0
+  13           0
+  14           0
+  15           0
+  16           0
+  17           0
+  18           0
+  19           0
+  20           0
+  21           0
+  22           0
+  23           0
+  24           0
+  25           0
+  26           0
+  27           0
+  28           0
+  29           0
+  30           0
+  31           0
+  32           0
+  33           0
+  34           0
+  35           0
+  36           0
+  37           0
+  38           0
+  39           0
+  40           0
+  41           0
+  42           0
+  43           0
+  44           0
+  45           0
+  46           0
+  47           0
+  48           0
+  49           0
+  50           0
+  51           0
+  52           0
+  53           0
+  54           0
+  55           0
+  56           0
+  57           0
+  58           0
+  59           0
+  60           0
+  61           0
+  62           0
+  63           0
+  64           0
+  65           0
+  66           0
+  67           0
+  68           0
+  69           0
+  70           0
+  71           0
+  72           0
+  73           0
+  74           0
+  75           0
+  76           0
+  77           0
+  78           0
+  79           0
+  80           0
+  81           0
+  82           0
+  83           0
+  84           0
+  85           0
+  86           0
+  87           0
+  88           0
+  89           0
+  90           0
+  91           0
+  92           0
+  93           0
+  94           0
+  95           0
+  96           0
+  97           0
+  98           0
+  99           0
+ 100           0
+  ALL          8
+

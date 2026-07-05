@@ -1,0 +1,54 @@
+Probabilities Analysis
+======================
+
+Tree   : bristol.fta
+Time   : Sun Jul  5 07:28:31 2026
+
+Number of primary events   = 12
+Number of minimal cut sets = 8
+Order of minimal cut sets  = 100
+
+Unit time span         = 1.000000
+
+Minimal cut set probabilities :
+
+  1    DERAIL                          1.000000E-05
+  2    EXIT_1                          1.000000E-05
+  3    SMOKE                           1.000000E-04
+  4    BATT_1 TRAC_1                   1.000000E-07
+  5    BATT_2 TRAC_1                   1.000000E-08
+  6    FB_CLOSE FB_ILOCK               1.000000E-07
+  7    FB_SEAL WATER                   1.000000E-07
+  8    LIFT_1 STEPS_1                  1.000000E-07
+
+
+Probability of top level event (minimal cut sets up to order 100 used):
+
+ 1 term    +1.204100E-04   = 1.204100E-04 (upper bound)
+ 2 terms   -2.150264E-09   = 1.204078E-04 (lower bound)
+ 3 terms   +1.098886E-14   = 1.204078E-04 (upper bound)
+ 4 terms   -6.368849E-21   = 1.204078E-04 (lower bound)
+ 5 terms   +1.127264E-26   = 1.204078E-04 (upper bound)
+ 6 terms   -3.106351E-33   = 1.204078E-04 (lower bound)
+ 7 terms   +3.031989E-40   = 1.204078E-04 (upper bound)
+ 8 terms   -0.000000E+00   = 1.204078E-04 (lower bound)
+
+Exact value : 1.204078E-04
+
+
+Primary Event Analysis:
+
+ Event          Failure contrib.    Importance
+
+ BATT_1         1.000000E-07             0.08%
+ BATT_2         1.000000E-08             0.01%
+ DERAIL         1.000000E-05             8.31%
+ EXIT_1         1.000000E-05             8.31%
+ FB_CLOSE       1.000000E-07             0.08%
+ FB_ILOCK       1.000000E-07             0.08%
+ FB_SEAL        1.000000E-07             0.08%
+ LIFT_1         1.000000E-07             0.08%
+ SMOKE          1.000000E-04            83.05%
+ STEPS_1        1.000000E-07             0.08%
+ TRAC_1         1.100000E-07             0.09%
+ WATER          1.000000E-07             0.08%

@@ -54,6 +54,30 @@ The top event is an OR over the three ways evacuation can fail:
      unavailable AND steps impassable).
    * Escape point access doors fail to open.
 
+## Verified baseline results (fta-cli)
+
+The tree has been analysed with OpenFTA's own engine via the headless
+driver in `src/cli` (see its README). The reports are committed here as
+reproducible baselines — regenerate and diff them (ignoring the `Time :`
+lines) to confirm nothing has drifted:
+
+```sh
+cd examples/bristol
+../../src/cli/fta-cli bristol.fta 100 10000
+```
+
+* `bristol.mcs` / `bristol.crp` — **8 minimal cut sets**: three of order 1
+  (DERAIL, EXIT_1, SMOKE) and five of order 2 (BATT_1·TRAC_1,
+  BATT_2·TRAC_1, FB_CLOSE·FB_ILOCK, FB_SEAL·WATER, LIFT_1·STEPS_1).
+* `bristol.prp` — exact top event probability **1.204078E-04**, dominated
+  by SMOKE (83.05 % importance), then DERAIL and EXIT_1 (8.31 % each).
+* `bristol.mrp` — Monte Carlo cross-check (10 000 runs, default seed):
+  1.184704E-04 ± 7.3E-06, consistent with the exact value.
+
+The analysis is deterministic: identical inputs give identical reports
+on every run (see `src/cli/README.md` for why this holds even for the
+Monte Carlo stage).
+
 ## Companion SCRAM analysis
 
 `bristol_channel_tunnel_report.xml` is a quantitative analysis report for the

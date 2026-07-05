@@ -73,3 +73,11 @@ A Note About Java
 The version of Java used to build and test OpenFTA was 1.4.2_04. OpenFTA 
 should build and run with any version of Java from 1.3 upwards.
 
+
+Headless analysis (fta-cli)
+---------------------------
+The directory "src/cli" contains a small command line driver that runs
+the OpenFTA analysis engine (minimal cut sets, exact probabilities,
+Monte Carlo) without the Java GUI. It builds with gcc alone and gives
+deterministic, reproducible reports suitable for scripted use. See
+src/cli/README.md for details.
