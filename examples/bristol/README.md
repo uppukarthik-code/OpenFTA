@@ -54,6 +54,32 @@ The top event is an OR over the three ways evacuation can fail:
      unavailable AND steps impassable).
    * Escape point access doors fail to open.
 
+## Companion SCRAM analysis
+
+`bristol_channel_tunnel_report.xml` is a quantitative analysis report for the
+same hazard study, generated with [SCRAM](https://scram-pra.org) (v0.16.2), a
+separate open-source probabilistic risk analysis tool. It is included as a
+cross-check companion, not as OpenFTA output.
+
+Note that the SCRAM model is a **variant model of the same system**, not a
+one-to-one translation of `bristol.fta`: it has 6 gates and 8 basic events
+with its own identifiers (e.g. `FireImmobilisesTrain`,
+`ExitPointUnreachable`), whereas the OpenFTA tree has 12 primary events. Its
+results are therefore not directly comparable with numbers computed from
+`bristol.ped`.
+
+The report gives a top event (`PassengersTrappedNoEgress`) probability of
+about **1.21e-06**, from six minimal cut sets:
+
+| Minimal cut set | Probability | Contribution |
+| --- | --- | --- |
+| FireImmobilisesTrain · ExitPointUnreachable | 1e-06 | 82.6 % |
+| TractionPowerFail · BatteryBackupFail · ExitPointUnreachable | 1e-07 | 8.3 % |
+| FireImmobilisesTrain · EmergencyLiftFail · EscapeStepsBlocked | 1e-07 | 8.3 % |
+| TractionPowerFail · BatteryBackupFail · EmergencyLiftFail · EscapeStepsBlocked | 1e-08 | 0.8 % |
+| FloodDemand · BarrierInterlockFail · ExitPointUnreachable | 1e-09 | 0.08 % |
+| FloodDemand · BarrierInterlockFail · EmergencyLiftFail · EscapeStepsBlocked | 1e-10 | 0.008 % |
+
 ## Notes
 
 * Event probabilities in `bristol.ped` are illustrative per-demand
