@@ -1,0 +1,309 @@
+<meta charset="utf-8">
+<title>Bristol Channel Tunnel — Fault Tree</title>
+<style>
+  :root{
+    --page:#eef1f5; --surface:#ffffff; --ink:#161a1e; --muted:#5b636c;
+    --stroke:#3a424b; --thin:#c3cad2;
+    --event-fill:#eaf0f7; --event-stroke:#43526b;
+    --gate-fill:#dfe7f1; --gate-stroke:#3f4d63;
+    --basic-fill:#ffffff; --basic-stroke:#2f6b4f;
+    --undev-fill:#fbfbf4; --undev-stroke:#8a6d1f;
+    --top-fill:#fde7cd; --top-stroke:#cf7a24; --top-ink:#7a4408;
+    --conn:#5c6672;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page:#0f1315; --surface:#171c20; --ink:#e7ebee; --muted:#9aa4ad;
+      --stroke:#aeb8c1; --thin:#39434c;
+      --event-fill:#212a33; --event-stroke:#7f93b0;
+      --gate-fill:#28323d; --gate-stroke:#8497b3;
+      --basic-fill:#182420; --basic-stroke:#5cae87;
+      --undev-fill:#241f13; --undev-stroke:#d0aa4e;
+      --top-fill:#3a2a15; --top-stroke:#e0973a; --top-ink:#f3c98a;
+      --conn:#8b95a0;
+    }
+  }
+  :root[data-theme="light"]{
+    --page:#eef1f5; --surface:#ffffff; --ink:#161a1e; --muted:#5b636c;
+    --stroke:#3a424b; --thin:#c3cad2; --event-fill:#eaf0f7; --event-stroke:#43526b;
+    --gate-fill:#dfe7f1; --gate-stroke:#3f4d63; --basic-fill:#ffffff; --basic-stroke:#2f6b4f;
+    --undev-fill:#fbfbf4; --undev-stroke:#8a6d1f; --top-fill:#fde7cd; --top-stroke:#cf7a24;
+    --top-ink:#7a4408; --conn:#5c6672;
+  }
+  :root[data-theme="dark"]{
+    --page:#0f1315; --surface:#171c20; --ink:#e7ebee; --muted:#9aa4ad;
+    --stroke:#aeb8c1; --thin:#39434c; --event-fill:#212a33; --event-stroke:#7f93b0;
+    --gate-fill:#28323d; --gate-stroke:#8497b3; --basic-fill:#182420; --basic-stroke:#5cae87;
+    --undev-fill:#241f13; --undev-stroke:#d0aa4e; --top-fill:#3a2a15; --top-stroke:#e0973a;
+    --top-ink:#f3c98a; --conn:#8b95a0;
+  }
+  html,body{margin:0;background:var(--page);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  header{padding:18px 24px 10px;}
+  h1{font-size:19px;margin:0 0 3px;font-weight:650;}
+  .sub{font-size:13px;color:var(--muted);margin:0;}
+  .top-event-name{color:var(--top-ink);font-weight:600;}
+  .bar{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;
+    padding:10px 24px 14px;font-size:12.5px;color:var(--muted);}
+  .legend{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;}
+  .leg{display:flex;align-items:center;gap:7px;}
+  .leg svg{flex:none;}
+  .themebtn{margin-left:auto;font:inherit;font-size:12.5px;color:var(--ink);
+    background:var(--surface);border:1px solid var(--thin);border-radius:7px;
+    padding:5px 11px;cursor:pointer;}
+  .scroll{overflow-x:auto;overflow-y:hidden;padding:0 0 28px;}
+  svg.tree{display:block;}
+  text{fill:var(--ink);}
+  .t-muted{fill:var(--muted);}
+  .conn{stroke:var(--conn);stroke-width:1.6;fill:none;}
+  .ev-rect{fill:var(--event-fill);stroke:var(--event-stroke);stroke-width:1.6;}
+  .ev-top{fill:var(--top-fill);stroke:var(--top-stroke);stroke-width:2.4;}
+  .gate{fill:var(--gate-fill);stroke:var(--gate-stroke);stroke-width:1.7;}
+  .basic{fill:var(--basic-fill);stroke:var(--basic-stroke);stroke-width:1.8;}
+  .undev{fill:var(--undev-fill);stroke:var(--undev-stroke);stroke-width:1.8;}
+  .id-txt{font-weight:650;font-size:12px;}
+  .gate-lbl{font-weight:700;font-size:10.5px;fill:var(--gate-stroke);letter-spacing:.3px;}
+</style>
+
+<header>
+  <h1>Bristol Channel Tunnel — Preliminary Hazard Analysis</h1>
+  <p class="sub">Fault tree · top event:
+    <span class="top-event-name">Passengers unable to rapidly reach point of safety</span></p>
+</header>
+
+<div class="bar">
+  <div class="legend" id="legend"></div>
+  <button class="themebtn" id="themebtn">Toggle theme</button>
+</div>
+
+<div class="scroll"><svg class="tree" id="tree" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+<script>
+/* ---- raw source files (verbatim), parsed the same way as load_tree/load_item ---- */
+const FTA = `bristol.ped
+S NULL 0
+0
+M NULL 1
+50 Passengers unable to rapidly reach point of safety
+O NULL 3
+M NULL 1
+44 Train stops in tunnel short of an exit point
+O NULL 3
+M NULL 1
+40 No motive power to reach next exit point
+A NULL 2
+B TRAC_1 0
+M NULL 1
+46 Battery backup fails to cover distance to exit
+O NULL 2
+B BATT_1 0
+U BATT_2 0
+M NULL 1
+48 Flood barrier closed between train and next exit
+A NULL 2
+B FB_CLOSE 0
+B FB_ILOCK 0
+U DERAIL 0
+M NULL 1
+38 Passengers cannot walk to escape point
+O NULL 2
+M NULL 1
+21 Tunnel section floods
+A NULL 2
+U WATER 0
+B FB_SEAL 0
+U SMOKE 0
+M NULL 1
+51 Escape point fails to deliver passengers to surface
+O NULL 2
+M NULL 1
+42 Both routes to surface station unavailable
+A NULL 2
+B LIFT_1 0
+B STEPS_1 0
+B EXIT_1 0`;
+
+const PED = `TRAC_1;;B ;Traction power supply to trains fails;1.000000e-03; ;
+BATT_1;;B ;Train battery system fails on demand;1.000000e-04; ;
+BATT_2;;U ;Battery range below the 9 km needed to reach next exit point;1.000000e-05; ;
+FB_CLOSE;;B ;Anti-flood barrier closure initiated while train in section;1.000000e-04; ;
+FB_ILOCK;;B ;Barrier-train interlock fails to inhibit closure;1.000000e-03; ;
+DERAIL;;U ;Train derailment collision or breakdown blocks line;1.000000e-05; ;
+WATER;;U ;Major water ingress into tunnel section;1.000000e-04; ;
+FB_SEAL;;B ;Anti-flood barriers fail to close and contain flooding;1.000000e-03; ;
+SMOKE;;U ;Fire or smoke makes tunnel escape route impassable;1.000000e-04; ;
+LIFT_1;;B ;Emergency lifts unavailable on demand;1.000000e-03; ;
+STEPS_1;;B ;Escape steps impassable due to damage or congestion;1.000000e-04; ;
+EXIT_1;;B ;Escape point access doors fail to open;1.000000e-05; ;`;
+
+/* ---- ped: id -> {desc, prob} ---- */
+function parsePed(txt){
+  const map={};
+  txt.split(/\r?\n/).forEach(l=>{
+    if(!l.trim()) return;
+    const p=l.split(';');
+    if(p.length<5) return;
+    map[p[0].trim()]={desc:p[3].trim(),prob:p[4].trim()};
+  });
+  return map;
+}
+
+/* ---- fta: recursive pre-order dump (matches load_item) ---- */
+function parseFta(txt,ped){
+  const lines=txt.split(/\r?\n/);
+  let i=3;                         // 0:ped file  1:"S NULL 0"  2:"0" (tree note)
+  function item(){
+    while(i<lines.length && lines[i].trim()==='') i++;
+    const [type,id,nc]=lines[i++].trim().split(/\s+/);
+    const n={type,id:id==='NULL'?null:id,children:[]};
+    if(type==='M'){
+      const d=lines[i++];         // "<len> <description>"
+      n.desc=d.slice(d.indexOf(' ')+1);
+    }
+    if(type==='B'||type==='U'){
+      const r=ped[id];
+      n.desc=r?r.desc:id; n.prob=r?r.prob:'';
+    }
+    const k=parseInt(nc,10);
+    for(let c=0;c<k;c++) n.children.push(item());
+    return n;
+  }
+  return item();
+}
+
+/* ---- collapse M+gate into event nodes for FTA rendering ---- */
+function toEvents(node,isTop){
+  if(node.type==='M'){
+    const g=node.children[0];                 // the O/A gate beneath the event
+    return {kind:isTop?'top':'intermediate',desc:node.desc,
+            gate:g.type==='O'?'OR':'AND',
+            children:g.children.map(c=>toEvents(c,false))};
+  }
+  if(node.type==='B') return {kind:'basic',id:node.id,desc:node.desc,prob:node.prob};
+  return {kind:'undeveloped',id:node.id,desc:node.desc,prob:node.prob};
+}
+
+/* ---------------- layout ---------------- */
+const SLOT=204, LEVEL=196, RECTW=178, RECTH=60, GATEW=46, GATEH=40,
+      GATEGAP=13, SYMR=30, TOPM=34, LEFTM=22, TEXTGAP=12;
+let cursor=LEFTM, maxY=0;
+
+function layout(n,depth){
+  n.depth=depth; n.y=TOPM+depth*LEVEL;
+  if(n.children && n.children.length){
+    n.children.forEach(c=>layout(c,depth+1));
+    n.x=(n.children[0].x+n.children[n.children.length-1].x)/2;
+  }else{
+    n.x=cursor+SLOT/2; cursor+=SLOT;
+  }
+  maxY=Math.max(maxY, n.y);
+}
+
+/* ---------------- helpers ---------------- */
+function wrap(s,max){
+  const w=s.split(/\s+/), out=[]; let cur='';
+  for(const word of w){
+    if((cur+' '+word).trim().length>max){ if(cur)out.push(cur); cur=word; }
+    else cur=(cur+' '+word).trim();
+  }
+  if(cur)out.push(cur);
+  return out;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function tspans(lines,x,y,dy,cls){
+  return lines.map((l,k)=>`<tspan x="${x}" y="${y+k*dy}"${cls?` class="${cls}"`:''}>${esc(l)}</tspan>`).join('');
+}
+function fmtProb(p){
+  if(!p) return '';
+  const v=parseFloat(p);
+  if(!isFinite(v)) return 'P = '+p;
+  const e=v.toExponential(1).replace('e','e').replace('+','');   // e.g. 1.0e-3
+  return 'P = '+e.replace(/e-0?/,'e-').replace(/e(\d)/,'e$1');
+}
+
+function orPath(cx,top){
+  const l=cx-GATEW/2, r=cx+GATEW/2, b=top+GATEH;
+  return `M ${l} ${b}
+    C ${l} ${b-GATEH*0.5} ${cx-GATEW*0.14} ${top} ${cx} ${top}
+    C ${cx+GATEW*0.14} ${top} ${r} ${b-GATEH*0.5} ${r} ${b}
+    Q ${cx} ${b-GATEH*0.42} ${l} ${b} Z`;
+}
+function andPath(cx,top){
+  const l=cx-GATEW/2, r=cx+GATEW/2, b=top+GATEH, sh=top+GATEH*0.46;
+  return `M ${l} ${b} L ${l} ${sh}
+    A ${GATEW/2} ${GATEH*0.55} 0 0 1 ${r} ${sh}
+    L ${r} ${b} Z`;
+}
+
+/* ---------------- render ---------------- */
+function render(n){
+  let s='';
+  const isEvent = n.kind==='top'||n.kind==='intermediate';
+  if(isEvent){
+    const rx=n.x-RECTW/2, ry=n.y;
+    const cls=n.kind==='top'?'ev-top':'ev-rect';
+    s+=`<rect class="${cls}" x="${rx}" y="${ry}" width="${RECTW}" height="${RECTH}" rx="4"/>`;
+    const lines=wrap(n.desc,26);
+    const lh=13.5, startY=ry+RECTH/2-((lines.length-1)*lh)/2+4;
+    s+=`<text text-anchor="middle" font-size="12.5">${tspans(lines,n.x,startY,lh)}</text>`;
+
+    // event -> gate connector
+    const gtop=ry+RECTH+GATEGAP, gbot=gtop+GATEH;
+    s+=`<path class="conn" d="M ${n.x} ${ry+RECTH} L ${n.x} ${gtop}"/>`;
+    s+=`<path class="gate" d="${n.gate==='OR'?orPath(n.x,gtop):andPath(n.x,gtop)}"/>`;
+    s+=`<text class="gate-lbl" text-anchor="middle" x="${n.x}" y="${gtop+GATEH*0.78}">${n.gate}</text>`;
+
+    // gate -> bus -> children
+    const busY=gbot+26;
+    s+=`<path class="conn" d="M ${n.x} ${gbot} L ${n.x} ${busY}"/>`;
+    const xs=n.children.map(c=>c.x);
+    if(n.children.length>1)
+      s+=`<path class="conn" d="M ${Math.min(...xs)} ${busY} L ${Math.max(...xs)} ${busY}"/>`;
+    n.children.forEach(c=>{
+      s+=`<path class="conn" d="M ${c.x} ${busY} L ${c.x} ${c.y}"/>`;
+      s+=render(c);
+    });
+  }else{
+    const cy=n.y+SYMR;
+    if(n.kind==='basic'){
+      s+=`<circle class="basic" cx="${n.x}" cy="${cy}" r="${SYMR}"/>`;
+    }else{ // undeveloped diamond
+      const hw=36,hh=SYMR;
+      s+=`<path class="undev" d="M ${n.x} ${cy-hh} L ${n.x+hw} ${cy} L ${n.x} ${cy+hh} L ${n.x-hw} ${cy} Z"/>`;
+    }
+    s+=`<text class="id-txt" text-anchor="middle" x="${n.x}" y="${cy+4}">${esc(n.id)}</text>`;
+    const dl=wrap(n.desc,28), ty=n.y+2*SYMR+TEXTGAP;
+    s+=`<text text-anchor="middle" font-size="11.5">${tspans(dl,n.x,ty,13)}</text>`;
+  }
+  return s;
+}
+
+/* ---------------- build ---------------- */
+const ped=parsePed(PED);
+const raw=parseFta(FTA,ped);
+const root=toEvents(raw,true);
+layout(root,0);
+const width=cursor+LEFTM;
+const height=maxY+2*SYMR+TEXTGAP+70;
+const svg=document.getElementById('tree');
+svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+svg.setAttribute('width',width);
+svg.setAttribute('height',height);
+svg.innerHTML=render(root);
+
+/* ---------------- legend ---------------- */
+document.getElementById('legend').innerHTML=`
+  <span class="leg"><svg width="34" height="20"><rect x="1" y="3" width="32" height="14" rx="3" class="ev-rect"/></svg>Intermediate / top event</span>
+  <span class="leg"><svg width="30" height="24"><path class="gate" d="${orPath(15,2).replace(/\n\s*/g,' ')}"/></svg>OR gate</span>
+  <span class="leg"><svg width="30" height="24"><path class="gate" d="${andPath(15,2).replace(/\n\s*/g,' ')}"/></svg>AND gate</span>
+  <span class="leg"><svg width="26" height="24"><circle class="basic" cx="13" cy="12" r="10"/></svg>Basic event</span>
+  <span class="leg"><svg width="30" height="24"><path class="undev" d="M15 2 L27 12 L15 22 L3 12 Z"/></svg>Undeveloped event</span>`;
+
+/* ---------------- theme toggle ---------------- */
+document.getElementById('themebtn').onclick=()=>{
+  const r=document.documentElement;
+  const cur=r.getAttribute('data-theme')||
+    (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  r.setAttribute('data-theme',cur==='dark'?'light':'dark');
+};
+</script>
